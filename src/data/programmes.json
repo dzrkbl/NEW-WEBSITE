@@ -1,0 +1,9 @@
+{
+  "_note": "Pages programmes : source unique des URL et des âges, lue par l'accueil, le pied de page et les pages /karate/, /judo/, /ninjas-u8/, /cardio-kickboxing/.",
+  "liste": [
+    { "cle": "ninjas", "nom": "Ninjas U8", "url": "/ninjas-u8/", "ages": "4 à 8 ans", "sport": "NINJAS" },
+    { "cle": "karate", "nom": "Karaté", "url": "/karate/", "ages": "6 ans et +", "sport": "KARATE" },
+    { "cle": "judo", "nom": "Judo", "url": "/judo/", "ages": "6 ans et +", "sport": "JUDO" },
+    { "cle": "kickboxing", "nom": "Cardio-kickboxing femmes", "url": "/cardio-kickboxing/", "ages": "Adultes", "sport": "KICKBOXING" }
+  ]
+}

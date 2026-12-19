@@ -8,7 +8,11 @@
       "prix": 250,
       "periode": "3 mois",
       "description": "Accès complet aux cours de votre discipline pendant trois mois.",
-      "details": ["Payable en un versement", "Karaté, judo ou Ninjas U8", "Kimono non inclus"]
+      "details": [
+        "Payable en un versement",
+        "Karaté, judo ou Ninjas U8",
+        "Kimono non inclus"
+      ]
     },
     {
       "id": "ANNUEL",
@@ -17,13 +21,21 @@
       "periode": "12 mois",
       "populaire": true,
       "description": "Une année complète d'entraînement, le rythme qui transforme.",
-      "details": ["Versements possibles", "Karaté, judo ou Ninjas U8", "Meilleur prix à la semaine"]
+      "details": [
+        "Versements possibles",
+        "Karaté, judo ou Ninjas U8"
+      ]
     }
   ],
-  "rabaisFamille": { "pct": 10, "texte": "Rabais famille dès le 2e enfant inscrit." },
+  "rabaisFamille": {
+    "pct": 10,
+    "texte": "Rabais famille dès le 2e enfant inscrit."
+  },
   "notes": [
     "Prix taxes incluses (TPS et TVQ).",
     "Les 4 semaines de fermeture (2 l'hiver, 2 l'été) sont déjà comprises.",
     "Premier versement à l'inscription. L'essai est gratuit, venez avant de décider."
-  ]
+  ],
+  "semainesEntrainementParAn": 48,
+  "_noteSemaines": "52 semaines moins les 4 semaines de fermeture comprises (2 l'hiver, 2 l'été). Sert à afficher le coût par semaine d'entraînement de l'annuel."
 }

@@ -1,0 +1,276 @@
+---
+// Gabarit commun des pages programmes indexables (/karate/, /judo/, /ninjas-u8/,
+// /cardio-kickboxing/). Chaque page fournit son texte (recyclé de l'ancien site
+// ou de l'accueil, jamais inventé) ; horaire, tarifs, âges et coordonnées
+// viennent de src/data/ (règle n° 1). Le JSON-LD (fil d'Ariane + FAQ) est
+// construit ici à partir des mêmes questions que celles affichées.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import FormulaireEssai from './FormulaireEssai.astro';
+import club from '../data/club.json';
+import tarifs from '../data/tarifs.json';
+import horaires from '../data/horaires.json';
+import programmes from '../data/programmes.json';
+import { heureFr, listeFr } from '../lib/horaire';
+
+interface Faq { q: string; r: string }
+interface Props {
+  cle: string;                 // clé de programmes.json et de horaires.json
+  titre: string;               // <title>, 60 car. max
+  description: string;         // meta description
+  h1: string;
+  accroche: string;            // une phrase sous le H1
+  photo: ImageMetadata;
+  photoAlt: string;
+  paragraphes: string[];       // texte du programme
+  benefices: string[];
+  duree?: string;              // ex. « 60 min »
+  coachs: string[];
+  aApporter: string[];
+  faq: Faq[];
+  avecTarifs?: boolean;        // les forfaits de tarifs.json s'appliquent-ils ?
+  avecAge?: boolean;           // champ « âge de l'enfant » dans le formulaire
+  titreProgramme?: string;     // H2 de la section programme
+}
+const {
+  cle, titre, description, h1, accroche, photo, photoAlt, paragraphes, benefices,
+  duree, coachs, aApporter, faq, avecTarifs = true, avecAge = true,
+  titreProgramme = 'Ce que votre enfant y apprend',
+} = Astro.props;
+
+const prog = programmes.liste.find((p) => p.cle === cle)!;
+const autres = programmes.liste.filter((p) => p.cle !== cle);
+
+type Cle = keyof typeof horaires.disciplines;
+const disciplines = horaires.disciplines as Record<Cle, { label: string; couleur: string }>;
+const grille = horaires.jours
+  .map((j) => ({ jour: j.jour, cours: j.cours.filter((c) => c.discipline === cle) }))
+  .filter((j) => j.cours.length > 0);
+const jours = grille.map((j) => j.jour.toLowerCase());
+
+const annuel = tarifs.plans.find((p) => p.id === 'ANNUEL')!;
+const trimestriel = tarifs.plans.find((p) => p.id === 'TRIMESTRIEL')!;
+const parSemaine = Math.round(annuel.prix / tarifs.semainesEntrainementParAn);
+
+const urlPage = new URL(prog.url, Astro.site).toString();
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: prog.nom, item: urlPage },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.r },
+    })),
+  },
+];
+---
+
+<Base titre={titre} description={description} schemas={schemas}>
+  <section class="pp-hero bande-sombre" aria-labelledby="pp-titre">
+    <div class="colonne pp-hero-grille">
+      <div>
+        <nav class="ariane" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> <span aria-hidden="true">/</span> <span>{prog.nom}</span>
+        </nav>
+        <p class="kicker">{prog.ages}</p>
+        <h1 id="pp-titre" class="display pp-titre">{h1}</h1>
+        <p class="pp-accroche">{accroche}</p>
+        <div class="pp-actions">
+          <a href="#essai" class="btn btn-rouge">Essai gratuit</a>
+          <a href="#horaire-programme" class="btn btn-contour-clair">Voir l'horaire</a>
+        </div>
+        <ul class="pp-preuves" role="list">
+          <li>Fondé en {club.fondation}</li>
+          <li>{club.adresse.rue}, {club.adresse.quartier}</li>
+          <li>Premier cours gratuit</li>
+        </ul>
+      </div>
+      <div class="cadre pp-photo">
+        <Image src={photo} alt={photoAlt} widths={[560, 960]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-programme" aria-labelledby="pp-programme-titre">
+    <div class="colonne pp-programme-grille">
+      <div class="pp-texte">
+        <p class="kicker">Le programme</p>
+        <h2 id="pp-programme-titre" class="display pp-h2">{titreProgramme}</h2>
+        {paragraphes.map((p) => <p>{p}</p>)}
+        <ul class="pp-benefices" role="list">
+          {benefices.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <aside class="pp-fiche" aria-label="En bref">
+        <dl>
+          <div><dt>Pour qui</dt><dd>{prog.ages}</dd></div>
+          {duree && <div><dt>Durée d'un cours</dt><dd>{duree}</dd></div>}
+          <div><dt>Jours</dt><dd>{listeFr(jours)}</dd></div>
+          <div><dt>{coachs.length > 1 ? 'Coachs' : 'Coach'}</dt><dd>{listeFr(coachs)}</dd></div>
+          <div><dt>Essai</dt><dd>Gratuit, sans engagement</dd></div>
+        </dl>
+        {aApporter.length > 0 && (
+          <>
+            <p class="pp-fiche-titre">À apporter</p>
+            <ul role="list">{aApporter.map((a) => <li>{a}</li>)}</ul>
+          </>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section id="horaire-programme" class="pp-horaire" aria-labelledby="pp-horaire-titre">
+    <div class="colonne">
+      <p class="kicker">Horaire</p>
+      <h2 id="pp-horaire-titre" class="display pp-h2">Les cours de {prog.nom.toLowerCase().startsWith('ninjas') ? 'Ninjas U8' : prog.nom.toLowerCase()}</h2>
+      <ul class="pp-grille-horaire" role="list">
+        {grille.map((j) => (
+          <li>
+            <span class="pp-jour">{j.jour}</span>
+            <span class="pp-cours tabulaire">
+              {j.cours.map((c) => `${heureFr(c.heure)} · ${c.niveau}`).join('   |   ')}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="pp-note">
+        Arrivez 10&nbsp;minutes d'avance. L'horaire peut changer selon la session :
+        <a href="#essai">écrivez-nous</a> pour confirmer une place. Horaire complet de tous les programmes
+        sur la <a href="/#horaire">page d'accueil</a>.
+      </p>
+      {avecTarifs && (
+        <div class="pp-tarifs">
+          <p>
+            <strong class="tabulaire">{annuel.prix}&nbsp;$ / {annuel.periode}</strong>, soit environ
+            <strong class="tabulaire">{parSemaine}&nbsp;$ par semaine d'entraînement</strong>, ou
+            <strong class="tabulaire">{trimestriel.prix}&nbsp;$ / {trimestriel.periode}</strong>. Taxes incluses.
+          </p>
+          <p>{tarifs.rabaisFamille.texte} {tarifs.notes[1]} <a href="/#tarifs">Détail des forfaits</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="pp-faq" aria-labelledby="pp-faq-titre">
+    <div class="colonne pp-faq-int">
+      <p class="kicker">Questions de parents</p>
+      <h2 id="pp-faq-titre" class="display pp-h2">Questions fréquentes</h2>
+      <div class="faq-liste">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="essai" class="bande-sombre pp-essai" aria-labelledby="pp-essai-titre">
+    <div class="colonne pp-essai-grille">
+      <div>
+        <p class="kicker">Essai gratuit</p>
+        <h2 id="pp-essai-titre" class="display pp-h2">Le premier cours,<br />c'est <em>nous</em> qui l'offrons</h2>
+        <p class="pp-essai-texte">
+          Remplissez le formulaire : un membre de l'équipe vous rappelle pour planifier la visite.
+          Vous préférez parler à quelqu'un ?
+          <a href={`tel:${club.telephoneHref}`} class="tabulaire">{club.telephone}</a>
+        </p>
+        <p class="pp-autres-titre">Nos autres programmes</p>
+        <ul class="pp-autres" role="list">
+          {autres.map((a) => <li><a href={a.url}>{a.nom}</a> <span>{a.ages}</span></li>)}
+        </ul>
+      </div>
+      <FormulaireEssai tag={`site-${cle}`} sportInitial={prog.sport} avecAge={avecAge} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pp-hero { padding-block: clamp(32px, 5vw, 64px); }
+  .pp-hero-grille { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .ariane { font-size: 13.5px; color: var(--sur-sombre-sourdine); margin-bottom: 18px; }
+  .ariane a { color: var(--sur-sombre-sourdine); }
+  .pp-titre { font-size: clamp(40px, 5vw, 66px); margin: 12px 0 16px; }
+  .pp-accroche { font-size: 17.5px; color: var(--sur-sombre); max-width: 46ch; }
+  .pp-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .pp-preuves {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px;
+    margin: 26px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(245, 242, 236, 0.2);
+    font-size: 13.5px; color: var(--sur-sombre-sourdine);
+  }
+  .pp-preuves li { display: flex; align-items: center; gap: 8px; }
+  .pp-preuves li::before { content: ""; width: 5px; height: 5px; background: var(--rouge-vif); border-radius: 50%; }
+  .pp-photo img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+
+  .pp-programme { padding-block: clamp(44px, 6vw, 80px); }
+  .pp-programme-grille { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .pp-h2 { font-size: clamp(30px, 3.8vw, 46px); margin: 12px 0 18px; }
+  .pp-h2 em { font-style: normal; color: var(--rouge-vif); }
+  .pp-texte > p { color: var(--encre-2); max-width: var(--mesure); }
+  .pp-benefices { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .pp-benefices li { display: flex; gap: 12px; align-items: baseline; font-weight: 600; }
+  .pp-benefices li::before { content: ""; width: 14px; height: 3px; background: var(--rouge); flex: 0 0 auto; transform: translateY(-4px); }
+  .pp-fiche { background: var(--papier-2); border-top: 4px solid var(--rouge); border-radius: var(--rayon); padding: 24px; }
+  .pp-fiche dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .pp-fiche dl div { display: flex; flex-direction: column; gap: 2px; }
+  .pp-fiche dt, .pp-fiche-titre {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sourdine); font-weight: 700; margin: 0;
+  }
+  .pp-fiche dd { margin: 0; font-weight: 600; }
+  .pp-fiche-titre { margin-top: 20px; margin-bottom: 8px; }
+  .pp-fiche ul { margin: 0; padding-left: 18px; color: var(--encre-2); }
+
+  .pp-horaire { padding-block: clamp(40px, 5vw, 68px); background: var(--papier-2); }
+  .pp-grille-horaire { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  .pp-grille-horaire li {
+    display: flex; gap: 18px; align-items: baseline;
+    background: #fff; border: 1px solid var(--ligne); border-left: 4px solid var(--rouge);
+    border-radius: var(--rayon); padding: 12px 16px;
+  }
+  .pp-jour { font-weight: 700; min-width: 92px; }
+  .pp-cours { font-size: 15px; color: var(--encre-2); white-space: pre-wrap; }
+  .pp-note { margin: 18px 0 0; font-size: 14.5px; color: var(--sourdine); max-width: 70ch; }
+  .pp-tarifs { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--ligne); max-width: 70ch; }
+  .pp-tarifs p { margin: 0 0 8px; color: var(--encre-2); }
+
+  .pp-faq { padding-block: clamp(44px, 6vw, 80px); }
+  .pp-faq-int { max-width: 860px; }
+  .faq-liste { display: flex; flex-direction: column; border-top: 1px solid var(--ligne); }
+  .faq-item { border-bottom: 1px solid var(--ligne); }
+  .faq-item summary {
+    cursor: pointer; list-style: none; padding: 18px 36px 18px 0; font-weight: 700; font-size: 17px; position: relative;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-family: var(--display); font-size: 28px; color: var(--rouge); transition: transform var(--transition);
+  }
+  .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq-item p { margin: 0 0 18px; color: var(--encre-2); max-width: var(--mesure); }
+
+  .pp-essai { padding-block: clamp(44px, 6vw, 80px); }
+  .pp-essai-grille { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .pp-essai-texte { color: var(--sur-sombre-sourdine); }
+  .pp-essai-texte a { color: var(--sur-sombre); font-weight: 700; }
+  .pp-autres-titre { margin: 28px 0 10px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sur-sombre-sourdine); font-weight: 700; }
+  .pp-autres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pp-autres a { color: var(--sur-sombre); font-weight: 600; }
+  .pp-autres span { color: var(--sur-sombre-sourdine); font-size: 14px; margin-left: 6px; }
+
+  @media (max-width: 900px) {
+    .pp-hero-grille, .pp-programme-grille, .pp-essai-grille { grid-template-columns: 1fr; }
+    .pp-benefices { grid-template-columns: 1fr; }
+    .pp-grille-horaire li { flex-direction: column; gap: 2px; }
+  }
+</style>

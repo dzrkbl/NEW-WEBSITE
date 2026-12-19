@@ -1,5 +1,6 @@
 ---
 import tarifs from '../data/tarifs.json';
+const parSemaine = (prix: number) => Math.round(prix / tarifs.semainesEntrainementParAn);
 ---
 
 <section id="tarifs" aria-labelledby="tarifs-titre">
@@ -22,6 +23,9 @@ import tarifs from '../data/tarifs.json';
             <span class="montant">{p.prix}&nbsp;$</span>
             <span class="periode">/ {p.periode}, taxes incluses</span>
           </p>
+          {p.id === 'ANNUEL' && (
+            <p class="semaine tabulaire">Soit environ <strong>{parSemaine(p.prix)}&nbsp;$ par semaine</strong> d'entraînement, le meilleur prix.</p>
+          )}
           <p class="desc">{p.description}</p>
           <ul role="list">
             {p.details.map((d) => <li>{d}</li>)}
@@ -58,6 +62,8 @@ import tarifs from '../data/tarifs.json';
   .prix { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; }
   .montant { font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; color: var(--encre); }
   .periode { font-size: 14px; color: var(--sourdine); }
+  .semaine { margin: -4px 0 12px; font-size: 15px; color: var(--encre-2); }
+  .semaine strong { color: var(--rouge); }
   .desc { color: var(--encre-2); font-size: 15px; }
   .carte ul { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .carte li { display: flex; gap: 10px; font-size: 14.5px; color: var(--encre-2); }

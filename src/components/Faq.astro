@@ -1,0 +1,40 @@
+---
+// FAQ des parents (accueil). Réponses tirées de src/data/ et des textes validés
+// du site : rien d'inventé. Le même tableau sert à l'affichage et au JSON-LD
+// FAQPage, injecté par index.astro via faqAccueil().
+import { faqAccueil } from '../lib/faq';
+const faq = faqAccueil();
+---
+
+<section id="faq" aria-labelledby="faq-titre">
+  <div class="colonne faq-int">
+    <div class="entete-section revele">
+      <p class="kicker">Questions de parents</p>
+      <h2 id="faq-titre" class="display">Avant votre première visite</h2>
+    </div>
+    <div class="faq-liste revele">
+      {faq.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p set:html={f.html ?? f.r} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-int { max-width: 860px; }
+  .faq-liste { display: flex; flex-direction: column; border-top: 1px solid var(--ligne); }
+  .faq-item { border-bottom: 1px solid var(--ligne); }
+  .faq-item summary {
+    cursor: pointer; list-style: none; padding: 18px 36px 18px 0; font-weight: 700; font-size: 17px; position: relative;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-family: var(--display); font-size: 28px; color: var(--rouge); transition: transform var(--transition);
+  }
+  .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq-item p { margin: 0 0 18px; color: var(--encre-2); max-width: var(--mesure); }
+</style>

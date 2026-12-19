@@ -1,0 +1,60 @@
+---
+// Textes : accueil actuel + ancienne page /judo/ (docs/contenu-site-actuel.md).
+import PageProgramme from '../components/PageProgramme.astro';
+import photo from '../assets/photos/hero-judo-enfants.jpg';
+import tarifs from '../data/tarifs.json';
+import { phraseCours, niveauxDe, listeFr } from '../lib/horaire';
+
+const annuel = tarifs.plans.find((p) => p.id === 'ANNUEL')!;
+const trimestriel = tarifs.plans.find((p) => p.id === 'TRIMESTRIEL')!;
+const parSemaine = Math.round(annuel.prix / tarifs.semainesEntrainementParAn);
+const niveaux = niveauxDe('judo');
+---
+
+<PageProgramme
+  cle="judo"
+  titre="Judo pour enfants à Montréal (Rosemont) | CSHP"
+  description="Judo pour enfants et ados dès 6 ans à Rosemont, Montréal : groupes Introduction à Compétitifs, club affilié Judo Québec. Premier cours gratuit."
+  h1="Judo pour enfants à Montréal"
+  accroche="Chutes, projections et contrôle : la voie de la souplesse, encadrée par des compétiteurs d'expérience."
+  photo={photo}
+  photoAlt="Deux enfants du CSHP en plein combat de judo, kimonos blanc et bleu, sur les tatamis du dojo à Montréal"
+  paragraphes={[
+    "L'harmonie dans le combat. Le judo, centré sur les techniques de projection et de contrôle au sol, favorise la force intérieure et le respect. Ces séances développent l'endurance, la tactique et la souplesse, en encourageant la maîtrise de soi et la résilience dans un esprit de respect mutuel.",
+    "Le judo enseigne des techniques d'autodéfense efficaces tout en renforçant la confiance en soi et en inculquant des valeurs de discipline et de respect. Il favorise aussi la gestion du stress et le développement social au sein d'une communauté accueillante.",
+    `${niveaux.length} groupes selon le niveau : ${listeFr(niveaux)}. Le CSHP est affilié à Judo Québec et Judo Canada : vos enfants peuvent viser les circuits officiels dès que leur niveau le permet.`,
+  ]}
+  benefices={[
+    'Condition physique',
+    'Discipline et concentration',
+    'Confiance en soi',
+    'Défense personnelle',
+    'Esprit d’équipe et respect',
+    'Gestion du stress',
+  ]}
+  duree="60 min"
+  coachs={['Randon Montoya', 'James Ekobena']}
+  aApporter={["Une bouteille d'eau", 'Une tenue de sport', 'Une serviette', "L'envie d'apprendre"]}
+  faq={[
+    {
+      q: 'À partir de quel âge mon enfant peut-il faire du judo ?',
+      r: "Le judo est offert dès 6 ans. Pour un enfant plus jeune, le programme Ninjas U8 (4 à 8 ans) initie aux bases du judo et du karaté.",
+    },
+    {
+      q: "Mon enfant n'a jamais fait de judo. Dans quel groupe commence-t-il ?",
+      r: `Dans le groupe Introduction, ${phraseCours('judo', 'Introduction')}. Les groupes Intermédiaires et Compétitifs suivent, selon sa progression.`,
+    },
+    {
+      q: "Que doit-il apporter au cours d'essai ?",
+      r: "Une tenue de sport, une bouteille d'eau et une serviette.",
+    },
+    {
+      q: 'Combien coûtent les cours de judo ?',
+      r: `${annuel.prix} $ pour 12 mois, soit environ ${parSemaine} $ par semaine d'entraînement, ou ${trimestriel.prix} $ pour 3 mois. Taxes incluses. ${tarifs.rabaisFamille.texte} Le premier cours est gratuit.`,
+    },
+    {
+      q: 'Mon enfant peut-il faire de la compétition ?',
+      r: `Oui. Le CSHP est affilié à Judo Québec et Judo Canada, et le groupe Compétitifs s'entraîne ${phraseCours('judo', 'Compétitifs')}. Loisir ou compétition, chaque jeune avance à son rythme.`,
+    },
+  ]}
+/>

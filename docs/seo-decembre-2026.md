@@ -1,0 +1,73 @@
+# Chantier SEO et clarté parents, décembre 2026
+
+Branche `claude/seo-pages-programmes`. Rien n'est en ligne tant que la PR
+n'est pas fusionnée (le workflow ne déploie que `main` et
+`claude/website-maintenance-redesign-x78nl2`).
+
+## Diagnostic Search Console (18 sept. au 17 déc. 2026)
+
+253 clics, 6 950 impressions, CTR 3,6 %, position moyenne 7,3. Une seule URL
+indexable portait toutes les requêtes.
+
+| Requête | Impressions | Position |
+|---|---|---|
+| combat dojo montreal | 114 | 4,2 |
+| judo montreal | 92 | 5,0 |
+| judo | 89 | 2,3 |
+| judo enfant | 76 | 8,0 |
+| kickboxing montreal | 43 | 11,8 |
+| karate sportif rosemont | 28 | 9,4 |
+| judo pour enfant | 18 | 9,9 |
+| karate montreal | 11 | 16,9 |
+| arts martiaux montreal | 6 à 14 | 21 à 39 |
+
+Lecture : le judo est déjà visible (positions 2 à 10) sans page dédiée ; le
+karaté, le kickboxing et « arts martiaux Montréal » sont loin. D'où les pages
+programmes. À remesurer fin janvier 2027 (Performances, filtre Page).
+
+## Ce qui a changé
+
+- 4 pages indexables : `/judo/`, `/karate/`, `/ninjas-u8/`, `/cardio-kickboxing/`
+  (gabarit `PageProgramme.astro`, JSON-LD BreadcrumbList + FAQPage).
+  Les anciens slugs WordPress `/judo/`, `/karate/`, `/cardio-kickboxing/`
+  retrouvent une vraie page ; `/ninja/` et `/kickboxing-pour-femmes-*` sont
+  redirigés vers la page correspondante (`.htaccess`).
+- Accueil : cartes programmes cliquables, FAQ parents (8 questions, FAQPage),
+  coût par semaine de l'annuel (calculé : prix / `semainesEntrainementParAn`),
+  horaire Ninjas corrigé (mercredi ET samedi).
+- Pied de page : colonne Programmes (maillage interne sur toutes les pages).
+- Schema global : `geo` et `hasMap` (coordonnées du brief `cshp-site`).
+- CTA « Essai gratuit » visible sur mobile (commit 97a83d4 du 24 août, jamais
+  fusionné, réappliqué).
+- Formulaire : `source` = `site-judo`, `site-karate`, `site-ninjas`,
+  `site-kickboxing` sur les pages programmes.
+
+## Faits repris d'ailleurs que le site : à valider avant fusion
+
+1. FAQ « parents qui assistent » : règle du club telle que décrite par Ilyes
+   (pas d'accès pendant les cours, sauf paiement, question, passage de grade).
+2. « Tenue de sport, bouteille d'eau, serviette » : liste de l'ancienne page
+   judo, étendue à tous les programmes dans la FAQ de l'accueil.
+3. Durée 60 min (judo et Ninjas) : ancien site.
+4. Coordonnées GPS 45.5876306, -73.5604992 : brief `cshp-site` (mai 2026).
+5. « Chaque groupe s'entraîne deux fois par semaine » : calculé depuis
+   `horaires.json` (un enfant d'un groupe vient-il bien à ses deux créneaux ?).
+
+## Questions ouvertes (bloquent d'autres pages ou corrections)
+
+- Camp de jour été 2027 et semaine de relâche : dates, prix, âges, heures,
+  service de garde. Le dernier contenu connu date de 2025 (6-14 ans, 9 h à
+  16 h, garde dès 8 h et après 15 h, 200 $). Pas de page sans données 2027
+  (règle n° 2). Les parents cherchent de janvier à mars.
+- Parascolaire : écoles desservies, heures, prix.
+- Ninjas : critère Groupe 1 / Groupe 2 (âge ?) et âge exact (4-8 / 4-9).
+- Âges par créneau (Introduction, Avancés, Compétitifs).
+- Dimanche : entraînement privé à 9 h alors que l'ouverture affichée est 10 h.
+- Remise en forme du samedi (Hommes, Mixte) : à l'horaire, sans description.
+- Cardio-kickboxing : quel tarif ? (les forfaits couvrent karaté, judo, Ninjas).
+- Prix du kimono.
+- Crédentials des coachs (dan, PNCE, résultats) et photos : la section
+  coachs n'a que des initiales.
+- Quartier : `club.json` dit Rosemont (décision du 19 août) ; le brief de mai
+  et le code postal H1M disent Mercier. À trancher une fois, puis aligner la
+  fiche Google à l'identique.

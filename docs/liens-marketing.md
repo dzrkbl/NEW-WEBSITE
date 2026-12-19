@@ -16,6 +16,11 @@ canal, quelle opération, quel emplacement). Vérifié de bout en bout.
 | Landing karaté enfants | `https://centresportifhp.com/essai-gratuit-karate-enfant/` | `landing-karate-enfant` |
 | Landing Ninjas 4-8 ans | `https://centresportifhp.com/essai-gratuit-ninjas/` | `landing-ninjas-4-8` |
 
+Pages programmes (décembre 2026) : `/judo/`, `/karate/`, `/ninjas-u8/` et
+`/cardio-kickboxing/` envoient `site-judo`, `site-karate`, `site-ninjas` et
+`site-kickboxing`. Ce sont les pages à viser pour le trafic organique ciblé
+(fiche Google, annuaires, sites des fédérations).
+
 Les landings n'ont ni navigation ni distraction : une seule action possible,
 le formulaire. C'est vers elles qu'on envoie le trafic payé ou dirigé.
 L'accueil sert au trafic « qui veut se renseigner » (fiche Google, SEO).

@@ -5,10 +5,13 @@ import photoKarate from '../assets/photos/karate-kumite.jpg';
 import photoJudo from '../assets/photos/judo-enfants.jpg';
 import photoKick from '../assets/photos/salle-entrainement.jpg';
 import photoAgilite from '../assets/photos/ninjas-agilite.jpg';
+import liste from '../data/programmes.json';
+const urlDe = (cle: string) => liste.liste.find((p) => p.cle === cle)!.url;
 
 const programmes = [
   {
     nom: 'Ninjas U8',
+    cle: 'ninjas',
     jp: '忍者',
     ages: '4 à 8 ans',
     photo: photoNinjas,
@@ -17,6 +20,7 @@ const programmes = [
   },
   {
     nom: 'Karaté',
+    cle: 'karate',
     jp: '空手',
     ages: '6 ans et +',
     photo: photoKarate,
@@ -25,6 +29,7 @@ const programmes = [
   },
   {
     nom: 'Judo',
+    cle: 'judo',
     jp: '柔道',
     ages: '6 ans et +',
     photo: photoJudo,
@@ -33,6 +38,7 @@ const programmes = [
   },
   {
     nom: 'Cardio-kickboxing femmes',
+    cle: 'kickboxing',
     jp: null,
     ages: 'Adultes',
     photo: photoKick,
@@ -64,8 +70,9 @@ const programmes = [
               <span class="carte-ages">{p.ages}</span>
               {p.jp && <span class="jp" aria-hidden="true">{p.jp}</span>}
             </p>
-            <h3 class="display carte-nom">{p.nom}</h3>
+            <h3 class="display carte-nom"><a href={urlDe(p.cle)} class="carte-lien">{p.nom}</a></h3>
             <p class="carte-texte">{p.texte}</p>
+            <p class="carte-plus" aria-hidden="true">Voir le programme <span>→</span></p>
           </div>
         </article>
       ))}
@@ -100,7 +107,14 @@ const programmes = [
     grid-template-columns: repeat(4, 1fr);
     gap: 22px;
   }
-  .carte { display: flex; flex-direction: column; background: transparent; }
+  .carte { display: flex; flex-direction: column; background: transparent; position: relative; }
+  /* Toute la carte est cliquable via le lien du titre (pseudo-élément étiré). */
+  .carte-lien { color: inherit; text-decoration: none; }
+  .carte-lien::after { content: ""; position: absolute; inset: 0; }
+  .carte-lien:focus-visible { outline: 2px solid var(--rouge); outline-offset: 4px; }
+  .carte-plus { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--rouge); }
+  .carte-plus span { display: inline-block; transition: transform var(--transition); }
+  .carte:hover .carte-plus span { transform: translateX(4px); }
   .carte-photo img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
   .carte-corps { padding: 18px 2px 0; }
   .carte-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; }

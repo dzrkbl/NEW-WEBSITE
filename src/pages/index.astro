@@ -8,11 +8,14 @@ import Competition from '../components/Competition.astro';
 import Tarifs from '../components/Tarifs.astro';
 import Coachs from '../components/Coachs.astro';
 import Essai from '../components/Essai.astro';
+import Faq from '../components/Faq.astro';
+import { faqAccueil, schemaFaq } from '../lib/faq';
 ---
 
 <Base
   titre="Karaté, judo et Ninjas pour enfants à Montréal (Rosemont) | CSHP"
   description="École d'arts martiaux à Rosemont, Montréal : karaté, judo, programme Ninjas U8 (4-8 ans), kickboxing femmes. Essai gratuit, horaire et tarifs en ligne. 6498 rue Beaubien Est."
+  schemas={[schemaFaq(faqAccueil())]}
 >
   <Hero />
   <Programmes />
@@ -21,5 +24,6 @@ import Essai from '../components/Essai.astro';
   <Competition />
   <Tarifs />
   <Coachs />
+  <Faq />
   <Essai />
 </Base>

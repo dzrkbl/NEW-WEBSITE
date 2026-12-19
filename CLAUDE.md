@@ -97,6 +97,14 @@ répond à une erreur documentée de l'ancien site. Les lire avant de coder.
    98 fichiers). La sauvegarde complète WordPress (fichiers + BD) reste à
    télécharger depuis le hPanel avant l'écrasement.
 
+## Pages programmes (décembre 2026)
+
+- `/judo/`, `/karate/`, `/ninjas-u8/`, `/cardio-kickboxing/` : gabarit
+  `src/components/PageProgramme.astro`, URL et âges dans `src/data/programmes.json`,
+  phrases d'horaire calculées par `src/lib/horaire.ts`, FAQ de l'accueil dans
+  `src/lib/faq.ts`. Chantier, diagnostic et questions ouvertes :
+  `docs/seo-decembre-2026.md`.
+
 ## Passation
 
 Historique complet, décisions, incidents résolus, débogage et tâches en cours :
