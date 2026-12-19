@@ -71,3 +71,21 @@ programmes. À remesurer fin janvier 2027 (Performances, filtre Page).
 - Quartier : `club.json` dit Rosemont (décision du 19 août) ; le brief de mai
   et le code postal H1M disent Mercier. À trancher une fois, puis aligner la
   fiche Google à l'identique.
+
+## Mise en ligne (19 décembre 2026)
+
+- PR #4 fusionnée, déployée (`version.txt` : commit 81d13cc). Vérifié en ligne :
+  les 4 pages répondent 200, `/ninja/` redirige vers `/ninjas-u8/`.
+- Search Console : `sitemap-index.xml` soumis (jamais soumis avant ; les deux
+  `sitemap_index.xml` de l'ancien WordPress sont en erreur, à supprimer de la
+  liste un jour). Indexation demandée pour les 4 pages.
+- Fiche Google (modifs en examen chez Google, jusqu'à 10 min) : catégories
+  « Salle de taekwondo » et « Produits et conseils en perte de poids » retirées ;
+  taekwondo retiré de la description ; Site Web passé à
+  `https://centresportifhp.com/?utm_source=google&utm_campaign=continu&utm_content=fiche-google`.
+- **Pas encore corrigé : les heures de la fiche** (lun-ven 17 h à 21 h, mer.
+  jusqu'à 19 h 30, sam. 8 h 30 à 11 h 30, dim. fermé) contredisent `club.json`.
+  À aligner dès que le propriétaire confirme les vraies heures. Mêmes erreurs
+  d'heures sur Waze et Wheree ; MapQuest mentionne encore le taekwondo.
+- Le check « Workers Builds » (Cloudflare) échoue sur toutes les branches :
+  intégration orpheline, le site est servi par Hostinger.
