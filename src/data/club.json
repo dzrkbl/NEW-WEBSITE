@@ -9,6 +9,7 @@
     "codePostal": "H1M 1A9",
     "quartier": "Rosemont"
   },
+  "geo": { "lat": 45.5876306, "lng": -73.5604992 },
   "telephone": "514 747-5865",
   "telephoneHref": "+15147475865",
   "courriel": "centrehp@outlook.com",

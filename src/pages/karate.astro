@@ -1,0 +1,59 @@
+---
+// Textes : accueil actuel + ancienne page Programmes (docs/contenu-site-actuel.md).
+import PageProgramme from '../components/PageProgramme.astro';
+import photo from '../assets/photos/karate-cours.jpg';
+import tarifs from '../data/tarifs.json';
+import { phraseCours, niveauxDe, listeFr } from '../lib/horaire';
+
+const annuel = tarifs.plans.find((p) => p.id === 'ANNUEL')!;
+const trimestriel = tarifs.plans.find((p) => p.id === 'TRIMESTRIEL')!;
+const parSemaine = Math.round(annuel.prix / tarifs.semainesEntrainementParAn);
+const niveaux = niveauxDe('karate');
+---
+
+<PageProgramme
+  cle="karate"
+  titre="Karaté pour enfants à Montréal (Rosemont) | CSHP"
+  description="Cours de karaté pour enfants et ados dès 6 ans à Rosemont, Montréal : technique, respect et filière compétitive Karaté Québec. Premier cours gratuit."
+  h1="Karaté pour enfants à Montréal"
+  accroche="Technique, respect et dépassement de soi, de la ceinture blanche jusqu'à la compétition provinciale."
+  photo={photo}
+  photoAlt="Cours de karaté pour enfants au CSHP : démonstration de coup de pied devant les jeunes élèves assis sur le tatami"
+  paragraphes={[
+    "La puissance réside dans la précision. Le karaté, art martial japonais emblématique, mêle autodéfense, discipline et développement mental. Les cours sont conçus pour renforcer le corps et l'esprit, offrant une voie pour maîtriser l'équilibre, la force et la concentration.",
+    `${niveaux.length} groupes selon le niveau : ${listeFr(niveaux)}. Discipline, respect, persévérance : chaque cours est pensé pour faire progresser l'athlète et le citoyen.`,
+    "Le CSHP est affilié à Karaté Québec et Karaté Canada : vos enfants peuvent viser les circuits officiels dès que leur niveau le permet.",
+  ]}
+  benefices={[
+    'Condition physique',
+    'Discipline et concentration',
+    'Confiance en soi',
+    'Défense personnelle',
+    'Esprit d’équipe et respect',
+    'Gestion du stress',
+  ]}
+  coachs={['Ilyes Abdoun']}
+  aApporter={[]}
+  faq={[
+    {
+      q: 'À partir de quel âge mon enfant peut-il faire du karaté ?',
+      r: "Le karaté est offert dès 6 ans. Pour un enfant plus jeune, le programme Ninjas U8 (4 à 8 ans) initie aux bases du karaté et du judo.",
+    },
+    {
+      q: "Mon enfant débute. Quand sont les cours ?",
+      r: `Le groupe Introduction s'entraîne ${phraseCours('karate', 'Introduction')}. Le groupe Avancés s'entraîne ${phraseCours('karate', 'Avancés')}.`,
+    },
+    {
+      q: "Comment se passe le cours d'essai gratuit ?",
+      r: "Vous remplissez le formulaire, un membre de l'équipe vous rappelle pour proposer un créneau, puis votre enfant fait un vrai cours avec le groupe et les coachs. Sans frais et sans engagement : vous décidez après.",
+    },
+    {
+      q: 'Combien coûtent les cours de karaté ?',
+      r: `${annuel.prix} $ pour 12 mois, soit environ ${parSemaine} $ par semaine d'entraînement, ou ${trimestriel.prix} $ pour 3 mois. Taxes incluses. ${tarifs.rabaisFamille.texte} Le premier cours est gratuit.`,
+    },
+    {
+      q: 'Mon enfant peut-il faire de la compétition ?',
+      r: "Oui. Le CSHP est affilié à Karaté Québec et Karaté Canada : de la ceinture blanche jusqu'à la compétition provinciale, chaque jeune avance à son rythme.",
+    },
+  ]}
+/>

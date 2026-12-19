@@ -43,8 +43,13 @@ RewriteRule ^(index\.php/)?contact/?$ "/#essai" [R=301,NE,L]
 # Le camp de jour et le parascolaire ont leur propre bloc : 293 impressions
 # atterrissaient en haut des programmes, loin du contenu qu'elles cherchaient.
 RewriteRule ^(index\.php/)?(camp-de-jour|camp|parascolaire)/?$ "/#parascolaire" [R=301,NE,L]
-RewriteRule ^(index\.php/)?(arts-martiaux|karate|judo|ninja|taekwondo|cardio-kickboxing|digital-coaching|classes|personal-training|group-training)/?$ "/#programmes" [R=301,NE,L]
-RewriteRule ^(index\.php/)?kickboxing-pour-femmes-.* / [R=301,L]
+# Pages programmes (décembre 2026) : les anciens slugs WordPress retrouvent une
+# vraie page. /karate/, /judo/ et /cardio-kickboxing/ existent tels quels ; seule
+# la variante /index.php/ doit être redirigée. /ninja/ devient /ninjas-u8/.
+RewriteRule ^index\.php/(karate|judo|cardio-kickboxing)/?$ /$1/ [R=301,L]
+RewriteRule ^(index\.php/)?ninja/?$ /ninjas-u8/ [R=301,L]
+RewriteRule ^(index\.php/)?kickboxing-pour-femmes-.* /cardio-kickboxing/ [R=301,L]
+RewriteRule ^(index\.php/)?(arts-martiaux|taekwondo|digital-coaching|classes|personal-training|group-training)/?$ "/#programmes" [R=301,NE,L]
 
 # --- Contenus sans équivalent : vers l'accueil --------------------------
 # Blogue, avis, boutique de démo WooCommerce, archives de catégories/étiquettes.

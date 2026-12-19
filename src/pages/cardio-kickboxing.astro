@@ -1,0 +1,42 @@
+---
+// Textes : accueil actuel + anciennes pages kickboxing (docs/contenu-site-actuel.md).
+// Pas de bloc tarifs : les forfaits de tarifs.json couvrent karaté, judo et Ninjas U8.
+import PageProgramme from '../components/PageProgramme.astro';
+import photo from '../assets/photos/salle-entrainement.jpg';
+import { phraseCours } from '../lib/horaire';
+---
+
+<PageProgramme
+  cle="kickboxing"
+  titre="Cardio-kickboxing pour femmes à Montréal | CSHP"
+  description="Cardio-kickboxing entre femmes à Rosemont, Montréal : endurance, tonus, confiance et autodéfense, tous niveaux, débutantes bienvenues. Premier cours gratuit."
+  h1="Cardio-kickboxing pour femmes"
+  accroche="Cardio, confiance et défoulement entre femmes, dans un environnement motivant et énergique."
+  photo={photo}
+  photoAlt="Zone d'entraînement du CSHP avec sacs de frappe pour le cardio-kickboxing femmes, à Montréal"
+  titreProgramme="Ce que vous y trouverez"
+  paragraphes={[
+    "L'énergie est dans chaque frappe. Le cardio-kickboxing est une fusion explosive de boxe, d'arts martiaux et de fitness cardio, spécialement adaptée pour les femmes. Ces cours dynamiques visent à améliorer l'endurance, la tonification musculaire et la confiance.",
+    "Le kickboxing n'est pas seulement un excellent moyen de rester en forme : c'est aussi un outil puissant d'autodéfense. Vous apprendrez des techniques clés pour vous défendre, tout en améliorant votre force, votre agilité et votre endurance.",
+    "Commencer le kickboxing peut sembler intimidant, surtout si vous êtes débutante. Nos cours sont conçus pour être inclusifs et adaptés à tous les niveaux : que vous soyez une sportive chevronnée ou que vous mettiez les pieds pour la première fois dans un dojo, vous trouverez votre place ici.",
+  ]}
+  benefices={['Endurance cardio', 'Tonus musculaire', 'Autodéfense', 'Confiance en soi']}
+  coachs={['Ilyes Abdoun']}
+  aApporter={[]}
+  avecTarifs={false}
+  avecAge={false}
+  faq={[
+    {
+      q: "Je n'ai jamais fait de sport de combat. Est-ce pour moi ?",
+      r: "Oui. Les cours sont conçus pour être inclusifs et adaptés à tous les niveaux, que vous soyez une sportive chevronnée ou que vous mettiez les pieds pour la première fois dans un dojo.",
+    },
+    {
+      q: 'Quand ont lieu les cours ?',
+      r: `${phraseCours('kickboxing').replace(/^le/, 'Le')}.`,
+    },
+    {
+      q: "Comment réserver un cours d'essai ?",
+      r: "Remplissez le formulaire au bas de cette page : un membre de l'équipe vous rappelle pour planifier votre premier cours, gratuit et sans engagement.",
+    },
+  ]}
+/>

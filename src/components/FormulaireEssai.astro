@@ -27,7 +27,9 @@ const {
   cta = 'Réserver mon essai gratuit',
 } = Astro.props;
 
-const source = tag === 'accueil' ? 'site-accueil' : `landing-${tag}`;
+// Pages organiques : tag « site-<page> » envoyé tel quel (ex. site-judo) ;
+// landings pub : « landing-<tag> ».
+const source = tag === 'accueil' ? 'site-accueil' : tag.startsWith('site-') ? tag : `landing-${tag}`;
 const sports = [
   ['KARATE', 'Karaté'],
   ['JUDO', 'Judo'],

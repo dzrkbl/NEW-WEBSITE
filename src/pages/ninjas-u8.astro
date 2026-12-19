@@ -1,0 +1,54 @@
+---
+// Textes : accueil actuel + ancienne page /ninja/ (docs/contenu-site-actuel.md),
+// taekwondo retiré (programme non offert).
+import PageProgramme from '../components/PageProgramme.astro';
+import photo from '../assets/photos/ninjas-coach.jpg';
+import tarifs from '../data/tarifs.json';
+import { phraseCours } from '../lib/horaire';
+
+const annuel = tarifs.plans.find((p) => p.id === 'ANNUEL')!;
+const trimestriel = tarifs.plans.find((p) => p.id === 'TRIMESTRIEL')!;
+const parSemaine = Math.round(annuel.prix / tarifs.semainesEntrainementParAn);
+---
+
+<PageProgramme
+  cle="ninjas"
+  titre="Arts martiaux pour enfants de 4 à 8 ans à Montréal | CSHP"
+  description="Ninjas U8 : initiation au judo et au karaté pour les 4 à 8 ans à Rosemont, Montréal. Motricité, souplesse, discipline et plaisir. Premier cours gratuit."
+  h1="Ninjas U8 : les arts martiaux dès 4 ans"
+  accroche="Initiation ludique et structurée aux arts martiaux : motricité, souplesse, discipline et beaucoup de plaisir."
+  photo={photo}
+  photoAlt="Coach du CSHP guidant un jeune enfant du programme Ninjas U8, arts martiaux pour les 4 à 8 ans à Montréal"
+  paragraphes={[
+    "Le programme Ninjas U8 s'appuie sur le plan canadien de développement à long terme de l'athlète (DLTA). Il initie les enfants aux bases du judo et du karaté, en se concentrant sur des compétences essentielles comme la motricité, la souplesse et la coordination, tout en renforçant les aptitudes mentales pour l'excellence en arts martiaux et au-delà.",
+    "La discipline, clé de voûte de notre pédagogie, établit chez les jeunes un respect profond et un esprit structuré, les préparant à devenir des athlètes de haut niveau et des personnes de valeur.",
+    `Deux groupes, deux cours de 60 minutes par semaine : le Groupe 1 ${phraseCours('ninjas', 'Groupe 1')}, le Groupe 2 ${phraseCours('ninjas', 'Groupe 2')}.`,
+  ]}
+  benefices={[
+    'Introduction aux arts martiaux',
+    'Motricité globale',
+    'Discipline et respect',
+    'Souplesse et dextérité',
+  ]}
+  duree="60 min, 2 fois par semaine"
+  coachs={['Lyna Abdoun']}
+  aApporter={[]}
+  faq={[
+    {
+      q: 'Mon enfant a 4 ans, est-ce trop jeune ?',
+      r: "Non. Le programme Ninjas U8 accueille les enfants de 4 à 8 ans. Le karaté et le judo sont ensuite offerts dès 6 ans.",
+    },
+    {
+      q: 'Combien de cours par semaine ?',
+      r: `Deux cours de 60 minutes par semaine. Groupe 1 : ${phraseCours('ninjas', 'Groupe 1')}. Groupe 2 : ${phraseCours('ninjas', 'Groupe 2')}.`,
+    },
+    {
+      q: "Comment se passe le cours d'essai gratuit ?",
+      r: "Vous remplissez le formulaire, un membre de l'équipe vous rappelle pour proposer un créneau, puis votre enfant fait un vrai cours avec le groupe et les coachs. Sans frais et sans engagement : vous décidez après.",
+    },
+    {
+      q: 'Combien coûte le programme Ninjas U8 ?',
+      r: `${annuel.prix} $ pour 12 mois, soit environ ${parSemaine} $ par semaine d'entraînement, ou ${trimestriel.prix} $ pour 3 mois. Taxes incluses. ${tarifs.rabaisFamille.texte} Le premier cours est gratuit.`,
+    },
+  ]}
+/>

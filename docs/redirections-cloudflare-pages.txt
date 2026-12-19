@@ -19,14 +19,14 @@
 /team/ /#coachs 301
 /contact/ /#essai 301
 /arts-martiaux/ /#programmes 301
-/karate/ /#programmes 301
-/judo/ /#programmes 301
-/ninja/ /#programmes 301
+/index.php/karate/ /karate/ 301
+/index.php/judo/ /judo/ 301
+/ninja/ /ninjas-u8/ 301
 /taekwondo/ /#programmes 301
-/cardio-kickboxing/ /#programmes 301
+/index.php/cardio-kickboxing/ /cardio-kickboxing/ 301
 /digital-coaching/ /#programmes 301
 /camp-de-jour/ /#programmes 301
-/kickboxing-pour-femmes-a-montreal-renforcez-votre-confiance-et-securite/ / 301
+/kickboxing-pour-femmes-a-montreal-renforcez-votre-confiance-et-securite/ /cardio-kickboxing/ 301
 
 # Boutique de démo WooCommerce
 /shop/ / 301
