@@ -9,14 +9,34 @@
     "codePostal": "H1M 1A9",
     "quartier": "Rosemont"
   },
-  "geo": { "lat": 45.5876306, "lng": -73.5604992 },
+  "geo": {
+    "lat": 45.5876306,
+    "lng": -73.5604992
+  },
   "telephone": "514 747-5865",
   "telephoneHref": "+15147475865",
   "courriel": "centrehp@outlook.com",
   "heures": [
-    { "jours": "Lundi au vendredi", "plage": "16 h 30 à 21 h" },
-    { "jours": "Samedi", "plage": "9 h à 15 h" },
-    { "jours": "Dimanche", "plage": "10 h à 11 h 30" }
+    {
+      "jours": "Lundi et mardi",
+      "plage": "17 h à 21 h"
+    },
+    {
+      "jours": "Mercredi",
+      "plage": "17 h à 19 h 30"
+    },
+    {
+      "jours": "Jeudi et vendredi",
+      "plage": "17 h à 21 h"
+    },
+    {
+      "jours": "Samedi",
+      "plage": "8 h 30 à 11 h 30"
+    },
+    {
+      "jours": "Dimanche",
+      "plage": "10 h à 13 h"
+    }
   ],
   "surface": "3 400 pi²",
   "reseaux": {
@@ -24,8 +44,44 @@
     "instagram": "https://www.instagram.com/centresportif_hp/"
   },
   "federations": [
-    "Karaté Québec", "Karaté Canada",
-    "Judo Québec", "Judo Canada"
+    "Karaté Québec",
+    "Karaté Canada",
+    "Judo Québec",
+    "Judo Canada"
   ],
-  "apiLeads": "https://cshp-backend.onrender.com/api/leads"
+  "apiLeads": "https://cshp-backend.onrender.com/api/leads",
+  "heuresSchema": [
+    {
+      "jours": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "ouvre": "17:00",
+      "ferme": "21:00"
+    },
+    {
+      "jours": [
+        "Wednesday"
+      ],
+      "ouvre": "17:00",
+      "ferme": "19:30"
+    },
+    {
+      "jours": [
+        "Saturday"
+      ],
+      "ouvre": "08:30",
+      "ferme": "11:30"
+    },
+    {
+      "jours": [
+        "Sunday"
+      ],
+      "ouvre": "10:00",
+      "ferme": "13:00"
+    }
+  ],
+  "_noteHeures": "Heures alignées sur la fiche Google (confirmées par le propriétaire le 2026-12-19). heures = affichage ; heuresSchema = JSON-LD. Toute modification ici doit aussi être faite sur la fiche Google."
 }
