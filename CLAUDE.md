@@ -58,6 +58,9 @@ répond à une erreur documentée de l'ancien site. Les lire avant de coder.
   `source` (`site-accueil` / `landing-<tag>`), `utmSource`, `utmCampaign`,
   `utmContent`, `note` (âge + message). Persistés et affichés dans Prospects ;
   vérifié de bout en bout.
+- **Horaires souhaités** (2026-12-30) : `horairesSouhaites`, 3 codes au plus
+  (« LUN-17H »), listés dans `src/data/horairesSouhaites.json` et compilés dans
+  Prospects. Cours annoncés mais pas commencés : `aVenir` de `horaires.json`.
 - **CORS : déjà ouvert côté app** (`app.use(cors())` sans restriction). Rien à activer ;
   le chantier éventuel (sécurité) serait de le restreindre aux deux domaines.
 - Détails : `docs/contexte-club.md`.

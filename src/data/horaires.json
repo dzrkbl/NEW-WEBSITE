@@ -8,6 +8,10 @@
     "forme": { "label": "Remise en forme", "couleur": "encre" },
     "prive": { "label": "Entraînement privé", "couleur": "encre" }
   },
+  "_noteAVenir": "Cours annoncés mais pas encore commencés : proposés dans le formulaire, absents de la grille. Au premier cours, déplacer dans jours.",
+  "aVenir": [
+    { "sport": "BJJ", "label": "Jiu-jitsu brésilien", "jour": "Lundi", "heure": "17:30", "debut": "fin janvier" }
+  ],
   "jours": [
     { "jour": "Lundi", "cours": [
       { "heure": "17:00", "discipline": "judo", "niveau": "Introduction" },
