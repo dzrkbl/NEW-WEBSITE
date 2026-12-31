@@ -82,3 +82,8 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Accents lisibles dans llms.txt et robots.txt (servis sans charset sinon)
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .txt
+</IfModule>
