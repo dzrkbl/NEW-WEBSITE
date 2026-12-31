@@ -1,20 +1,19 @@
 {
-  "misAJour": "2026-08-19",
+  "misAJour": "2026-12-31",
   "disciplines": {
     "judo": { "label": "Judo", "couleur": "bleu" },
     "karate": { "label": "Karaté", "couleur": "rouge" },
     "ninjas": { "label": "Ninjas U8", "couleur": "jaune" },
+    "bjj": { "label": "Jiu-jitsu brésilien", "couleur": "vert", "debut": "fin janvier" },
     "kickboxing": { "label": "Cardio-kickboxing femmes", "couleur": "encre" },
     "forme": { "label": "Remise en forme", "couleur": "encre" },
     "prive": { "label": "Entraînement privé", "couleur": "encre" }
   },
-  "_noteAVenir": "Cours annoncés mais pas encore commencés : proposés dans le formulaire, absents de la grille. Au premier cours, déplacer dans jours.",
-  "aVenir": [
-    { "sport": "BJJ", "label": "Jiu-jitsu brésilien", "jour": "Lundi", "heure": "17:30", "debut": "fin janvier" }
-  ],
+  "_noteDebut": "debut : discipline annoncée mais pas commencée. Affiché dans la grille et le formulaire ; retirer la clé au premier cours et remplacer le niveau « Dès fin janvier ».",
   "jours": [
     { "jour": "Lundi", "cours": [
       { "heure": "17:00", "discipline": "judo", "niveau": "Introduction" },
+      { "heure": "17:30", "discipline": "bjj", "niveau": "Dès fin janvier" },
       { "heure": "18:00", "discipline": "judo", "niveau": "Intermédiaires" },
       { "heure": "19:00", "discipline": "judo", "niveau": "Compétitifs" }
     ]},
@@ -34,6 +33,7 @@
     ]},
     { "jour": "Vendredi", "cours": [
       { "heure": "17:00", "discipline": "judo", "niveau": "Introduction" },
+      { "heure": "17:30", "discipline": "bjj", "niveau": "Dès fin janvier" },
       { "heure": "18:00", "discipline": "judo", "niveau": "Intermédiaires" },
       { "heure": "19:00", "discipline": "judo", "niveau": "Compétitifs" }
     ]},

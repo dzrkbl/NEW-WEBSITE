@@ -15,7 +15,6 @@
 import club from '../data/club.json';
 import horaires from '../data/horaires.json';
 import souhaits from '../data/horairesSouhaites.json';
-import { heureFr } from '../lib/horaire';
 
 interface Props {
   tag?: string;             // identifiant d'angle : accueil, karate-enfant, ninjas-4-8…
@@ -35,12 +34,13 @@ const {
 // Pages organiques : tag « site-<page> » envoyé tel quel (ex. site-judo) ;
 // landings pub : « landing-<tag> ».
 const source = tag === 'accueil' ? 'site-accueil' : tag.startsWith('site-') ? tag : `landing-${tag}`;
+const bjj: { label: string; debut?: string } = horaires.disciplines.bjj;
 const sports = [
   ['KARATE', 'Karaté'],
   ['JUDO', 'Judo'],
   ['NINJAS', 'Ninjas U8 (4-8 ans)'],
   ['KICKBOXING', 'Cardio-kickboxing femmes'],
-  ...horaires.aVenir.map((c) => [c.sport, `${c.label} (${c.jour.toLowerCase()} ${heureFr(c.heure)}, dès ${c.debut})`]),
+  ['BJJ', `${bjj.label}${bjj.debut ? ` (dès ${bjj.debut})` : ''}`],
   ['AUTRE', 'Autre / je ne sais pas encore'],
 ];
 const idBase = `essai-${tag}`;
