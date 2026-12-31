@@ -98,3 +98,20 @@ programmes. À remesurer fin janvier 2027 (Performances, filtre Page).
 - Attente réaliste : Google dit ignorer ce fichier et aucune étude ne le relie
   aux citations dans ChatGPT. Leviers réels : avis Google, fiche Google, pages
   programmes.
+
+## Visibilité dans ChatGPT (tests du 31 décembre 2026, sans compte)
+
+| Question | Rang CSHP | Devant |
+|---|---|---|
+| Karaté et judo enfants, est de Montréal | 1 | |
+| Karaté enfants, Rosemont | 1 | |
+| Judo enfants, Montréal (2 essais) | 4 et 4 | Métropolitain, Shidokan, Ippon ou Yushudo |
+| BJJ, Rosemont et est de Montréal | absent | Forte JJB (BTT), Alliance, HoMa, Poderoso |
+
+- ChatGPT cite directement `/judo/` : la page passe à « Club de judo », avec le
+  numéro de club Judo Québec (C402) et la fréquence par groupe.
+- Ce que les clubs devant annoncent et pas nous : judo parent-enfant (3 à 6 ou
+  8 ans), sport-études ou concentration-sport. Offre à décider, pas un texte.
+- Fiche Judo Québec (`/club/113`) : aucun site web ni description.
+- La fiche Google s'affiche « Club de karaté ».
+- Refaire les mêmes questions fin janvier 2027.

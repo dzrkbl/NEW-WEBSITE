@@ -49,6 +49,11 @@
     "Judo Québec",
     "Judo Canada"
   ],
+  "judoQuebec": {
+    "code": "C402",
+    "nom": "Club de Judo Centre Sportif de Haute-Performance",
+    "fiche": "https://judo-quebec.qc.ca/club/113"
+  },
   "apiLeads": "https://cshp-backend.onrender.com/api/leads",
   "heuresSchema": [
     {

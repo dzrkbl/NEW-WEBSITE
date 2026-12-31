@@ -40,7 +40,7 @@ const jsonLd = {
   openingHoursSpecification: club.heuresSchema.map((h) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: h.jours, opens: h.ouvre, closes: h.ferme,
   })),
-  sameAs: [club.reseaux.facebook, club.reseaux.instagram],
+  sameAs: [club.reseaux.facebook, club.reseaux.instagram, club.judoQuebec.fiche],
   priceRange: '$$',
 };
 const annee = new Date().getFullYear();
