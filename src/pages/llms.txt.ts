@@ -60,6 +60,13 @@ ${faqAccueil()
   .map((f) => `### ${f.q}\n\n${f.r.replace("l'horaire ci-dessus", "l'horaire plus haut")}`)
   .join('\n\n')}
 
+## Judo : club affilié à Judo Québec
+
+- Nom officiel : ${club.judoQuebec.nom} (club ${club.judoQuebec.code})
+- Niveaux : ${listeFr(niveauxDe('judo'))}, du loisir à la compétition
+- Dès 6 ans ; les 4 à 8 ans s'initient au judo et au karaté avec Ninjas U8
+- [Fiche Judo Québec](${club.judoQuebec.fiche})
+
 ## Liens officiels
 
 - [Site web](${url('/')})

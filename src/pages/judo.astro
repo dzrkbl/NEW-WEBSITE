@@ -3,19 +3,22 @@
 import PageProgramme from '../components/PageProgramme.astro';
 import photo from '../assets/photos/hero-judo-enfants.jpg';
 import tarifs from '../data/tarifs.json';
-import { phraseCours, niveauxDe, listeFr } from '../lib/horaire';
+import club from '../data/club.json';
+import { phraseCours, niveauxDe, coursDe, listeFr } from '../lib/horaire';
 
 const annuel = tarifs.plans.find((p) => p.id === 'ANNUEL')!;
 const trimestriel = tarifs.plans.find((p) => p.id === 'TRIMESTRIEL')!;
 const parSemaine = Math.round(annuel.prix / tarifs.semainesEntrainementParAn);
 const niveaux = niveauxDe('judo');
+const mots = ['zéro', 'une', 'deux', 'trois', 'quatre', 'cinq'];
+const parSem = (n: string) => mots[coursDe('judo', n).length];
 ---
 
 <PageProgramme
   cle="judo"
-  titre="Judo pour enfants à Montréal (Rosemont) | CSHP"
-  description="Judo pour enfants et ados dès 6 ans à Rosemont, Montréal : groupes Introduction à Compétitifs, club affilié Judo Québec. Premier cours gratuit."
-  h1="Judo pour enfants à Montréal"
+  titre="Club de judo pour enfants à Montréal (Rosemont) | CSHP"
+  description="Club de judo pour enfants et ados dès 6 ans à Rosemont, Montréal. Trois niveaux, du loisir à la compétition, affilié à Judo Québec. Premier cours gratuit."
+  h1="Club de judo pour enfants à Montréal"
   accroche="Chutes, projections et contrôle : la voie de la souplesse, encadrée par des compétiteurs d'expérience."
   photo={photo}
   photoAlt="Deux enfants du CSHP en plein combat de judo, kimonos blanc et bleu, sur les tatamis du dojo à Montréal"
@@ -36,6 +39,14 @@ const niveaux = niveauxDe('judo');
   coachs={['Randon Montoya', 'James Ekobena']}
   aApporter={["Une bouteille d'eau", 'Une tenue de sport', 'Une serviette', "L'envie d'apprendre"]}
   faq={[
+    {
+      q: 'Le CSHP est-il un club de judo reconnu ?',
+      r: `Oui. Le club est affilié à Judo Québec sous le nom « ${club.judoQuebec.nom} » (club ${club.judoQuebec.code}), et à Judo Canada.`,
+    },
+    {
+      q: 'Combien de cours de judo par semaine ?',
+      r: `${niveaux.map((n) => `Groupe ${n} : ${parSem(n)} fois par semaine, ${phraseCours('judo', n)}`).join('. ')}.`,
+    },
     {
       q: 'À partir de quel âge mon enfant peut-il faire du judo ?',
       r: "Le judo est offert dès 6 ans. Pour un enfant plus jeune, le programme Ninjas U8 (4 à 8 ans) initie aux bases du judo et du karaté.",
