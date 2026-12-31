@@ -89,3 +89,12 @@ programmes. À remesurer fin janvier 2027 (Performances, filtre Page).
   d'heures sur Waze et Wheree ; MapQuest mentionne encore le taekwondo.
 - Le check « Workers Builds » (Cloudflare) échoue sur toutes les branches :
   intégration orpheline, le site est servi par Hostinger.
+
+## llms.txt (31 décembre 2026)
+
+- `/llms.txt` est généré par `src/pages/llms.txt.ts` depuis `src/data/` :
+  un changement de prix ou d'horaire s'y répercute au build. Ne pas créer de
+  `public/llms.txt` à la main.
+- Attente réaliste : Google dit ignorer ce fichier et aucune étude ne le relie
+  aux citations dans ChatGPT. Leviers réels : avis Google, fiche Google, pages
+  programmes.
