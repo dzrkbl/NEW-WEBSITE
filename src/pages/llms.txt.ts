@@ -67,5 +67,7 @@ ${faqAccueil()
 - [Instagram](${club.reseaux.instagram})
 `;
 
-  return new Response(texte, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  // BOM UTF-8 : Hostinger sert les .txt sans charset (AddCharset y est ignoré) ;
+  // sans lui, les accents s'affichent en « Ã© ».
+  return new Response('\uFEFF' + texte, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
