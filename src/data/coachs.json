@@ -1,0 +1,10 @@
+{
+  "_note": "Tuiles de la section Coachs. photo : nom d'un fichier de src/assets/photos/coachs/ (portrait, 800 px de large au moins). Sans photo : initiales. bio : une ou deux phrases vraies, facultatif.",
+  "liste": [
+    { "nom": "Ilyes Abdoun", "role": "Karaté & kickboxing · entraînement privé" },
+    { "nom": "Randon Montoya", "role": "Judo" },
+    { "nom": "James Ekobena", "role": "Judo" },
+    { "nom": "Lyna Abdoun", "role": "Ninjas U8" },
+    { "nom": "Magdo Santana", "role": "Jiu-jitsu brésilien" }
+  ]
+}

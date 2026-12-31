@@ -10,7 +10,11 @@
 //   que l'app les ajoute. Aucun changement du site à prévoir à ce moment-là.
 // Pixel : événement « Lead » (avec eventID unique pour la déduplication CAPI)
 //   uniquement après une réponse 200 de l'API.
+// Horaires souhaités : `horairesSouhaites` (« LUN-17H », 3 au plus) est additionné
+//   dans Prospects pour choisir les prochains créneaux.
 import club from '../data/club.json';
+import horaires from '../data/horaires.json';
+import souhaits from '../data/horairesSouhaites.json';
 
 interface Props {
   tag?: string;             // identifiant d'angle : accueil, karate-enfant, ninjas-4-8…
@@ -30,11 +34,13 @@ const {
 // Pages organiques : tag « site-<page> » envoyé tel quel (ex. site-judo) ;
 // landings pub : « landing-<tag> ».
 const source = tag === 'accueil' ? 'site-accueil' : tag.startsWith('site-') ? tag : `landing-${tag}`;
+const bjj: { label: string; debut?: string } = horaires.disciplines.bjj;
 const sports = [
   ['KARATE', 'Karaté'],
   ['JUDO', 'Judo'],
   ['NINJAS', 'Ninjas U8 (4-8 ans)'],
   ['KICKBOXING', 'Cardio-kickboxing femmes'],
+  ['BJJ', `${bjj.label}${bjj.debut ? ` (dès ${bjj.debut})` : ''}`],
   ['AUTRE', 'Autre / je ne sais pas encore'],
 ];
 const idBase = `essai-${tag}`;
@@ -81,6 +87,22 @@ const idBase = `essai-${tag}`;
       )}
     </div>
   )}
+  <details class="souhaits">
+    <summary>L'horaire ne vous convient pas ? Proposez le vôtre</summary>
+    <p>Indiquez jusqu'à trois moments. Vos réponses nous aident à choisir les prochains cours à ouvrir.</p>
+    {[1, 2, 3].map((n) => (
+      <div class="champ-rangee" role="group" aria-label={`Choix ${n}`}>
+        <select name={`jour${n}`} aria-label={`Choix ${n} : jour`}>
+          <option value="">{`Jour ${n}`}</option>
+          {souhaits.jours.map(([code, nom]) => <option value={code}>{nom}</option>)}
+        </select>
+        <select name={`moment${n}`} aria-label={`Choix ${n} : moment`}>
+          <option value="">Moment</option>
+          {souhaits.moments.map(([code, nom]) => <option value={code}>{nom}</option>)}
+        </select>
+      </div>
+    ))}
+  </details>
   <div class="champ">
     <label for={`${idBase}-message`}>Un mot sur vos objectifs <span class="optionnel">(optionnel)</span></label>
     <textarea id={`${idBase}-message`} name="message" rows="3"></textarea>
@@ -105,15 +127,29 @@ const idBase = `essai-${tag}`;
 
   document.querySelectorAll<HTMLFormElement>('form.formulaire').forEach((form) => {
     const statut = form.querySelector<HTMLParagraphElement>('.statut');
+    // Un choix commencé doit être complet : un jour sans moment (ou l'inverse)
+    // ne sert à rien pour planifier un cours.
+    const paires = [1, 2, 3].map((n) => [
+      form.elements.namedItem(`jour${n}`) as HTMLSelectElement,
+      form.elements.namedItem(`moment${n}`) as HTMLSelectElement,
+    ]);
+    const synchroniser = () => paires.forEach(([jour, moment]) => {
+      jour.required = !!moment.value;
+      moment.required = !!jour.value;
+    });
+    paires.flat().forEach((s) => s.addEventListener('change', synchroniser));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      // Un choix incomplet dans un volet refermé bloquerait l'envoi sans explication.
+      const volet = form.querySelector<HTMLDetailsElement>('.souhaits');
+      if (volet && paires.flat().some((s) => !s.validity.valid)) volet.open = true;
       if (!form.reportValidity() || !statut) return;
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
       const tag = form.dataset.tag || 'accueil';
       const note = [data.message, data.age ? `Âge de l'enfant : ${data.age}` : '']
         .filter(Boolean)
         .join(' | ');
-      const corps: Record<string, string> = {
+      const corps: Record<string, string | string[]> = {
         // Contrat actuel de l'app
         firstName: data.firstName,
         lastName: data.lastName,
@@ -130,6 +166,10 @@ const idBase = `essai-${tag}`;
         if (v) corps[cle.replace(/_(\w)/, (_, c) => c.toUpperCase())] = v; // utmSource, utmCampaign, utmContent
       }
       if (note) corps.note = note;
+      const horairesSouhaites = paires
+        .filter(([jour, moment]) => jour.value && moment.value)
+        .map(([jour, moment]) => `${jour.value}-${moment.value}`);
+      if (horairesSouhaites.length) corps.horairesSouhaites = horairesSouhaites;
 
       statut.textContent = 'Envoi en cours…';
       try {
@@ -141,6 +181,7 @@ const idBase = `essai-${tag}`;
         if (!r.ok) throw new Error(String(r.status));
         statut.textContent = 'Merci ! Votre demande est bien reçue. On vous rappelle rapidement.';
         form.reset();
+        synchroniser();
         const eventID = (crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
         (window as any).fbq?.('track', 'Lead', { content_name: tag }, { eventID });
       } catch {
@@ -154,7 +195,7 @@ const idBase = `essai-${tag}`;
 
 <style>
   .formulaire { background: var(--papier); color: var(--encre); border-radius: var(--rayon); padding: clamp(22px, 3vw, 34px); }
-  .champ { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .champ { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
   .champ-rangee { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { font-size: 13.5px; font-weight: 700; }
   .optionnel { color: var(--sourdine); font-weight: 500; }
@@ -164,10 +205,15 @@ const idBase = `essai-${tag}`;
     padding: 11px 12px;
   }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--rouge); outline-offset: 1px; border-color: var(--rouge); }
+  .souhaits { margin-bottom: 16px; border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 0 14px; }
+  .souhaits summary { cursor: pointer; padding: 12px 0; font-size: 14.5px; font-weight: 700; }
+  .souhaits p { margin: 0 0 12px; font-size: 13.5px; color: var(--encre-2); }
+  .souhaits .champ-rangee { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+  select { width: 100%; min-width: 0; }
   .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   button.btn { width: 100%; margin-top: 4px; }
   .statut { min-height: 1.4em; font-weight: 600; font-size: 14.5px; margin: 12px 0 0; color: var(--encre-2); }
   .repli { font-size: 13.5px; color: var(--sourdine); margin: 10px 0 0; }
   .repli a { color: var(--encre); }
-  @media (max-width: 560px) { .champ-rangee { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .champ-rangee { grid-template-columns: minmax(0, 1fr); } }
 </style>

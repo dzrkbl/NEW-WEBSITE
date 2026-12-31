@@ -1,10 +1,15 @@
 ---
-const coachs = [
-  { nom: 'Ilyes Abdoun', role: 'Karaté & kickboxing · entraînement privé' },
-  { nom: 'Randon Montoya', role: 'Judo' },
-  { nom: 'James Ekobena', role: 'Judo' },
-  { nom: 'Lyna Abdoun', role: 'Ninjas U8' },
-];
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import donnees from '../data/coachs.json';
+
+interface Coach { nom: string; role: string; photo?: string; bio?: string }
+const fichiers = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/coachs/*.{jpg,jpeg,png,webp}', { eager: true });
+const coachs = (donnees.liste as Coach[]).map((c) => {
+  const image = c.photo ? fichiers[`../assets/photos/coachs/${c.photo}`]?.default : undefined;
+  if (c.photo && !image) throw new Error(`Photo introuvable pour ${c.nom} : src/assets/photos/coachs/${c.photo}`);
+  return { ...c, image };
+});
 const initiales = (nom: string) =>
   nom.split(' ').map((p) => p[0]).join('');
 ---
@@ -22,10 +27,13 @@ const initiales = (nom: string) =>
     <ul class="liste cascade" role="list">
       {coachs.map((c) => (
         <li class="coach revele">
-          <span class="monogramme display" aria-hidden="true">{initiales(c.nom)}</span>
+          {c.image
+            ? <Image src={c.image} alt={`${c.nom}, coach au CSHP`} class="portrait" widths={[96, 192]} sizes="96px" />
+            : <span class="monogramme display" aria-hidden="true">{initiales(c.nom)}</span>}
           <span class="infos">
             <span class="nom">{c.nom}</span>
             <span class="role">{c.role}</span>
+            {c.bio && <span class="bio">{c.bio}</span>}
           </span>
         </li>
       ))}
@@ -35,7 +43,7 @@ const initiales = (nom: string) =>
 </section>
 
 <style>
-  .liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .coach {
     display: flex; align-items: center; gap: 16px;
     background: #fff; border: 1px solid var(--ligne); border-radius: var(--rayon);
@@ -48,9 +56,14 @@ const initiales = (nom: string) =>
     font-size: 24px; border-radius: var(--rayon);
     border-bottom: 3px solid var(--rouge);
   }
+  .portrait {
+    width: 96px; height: 96px; flex: 0 0 auto; object-fit: cover;
+    border-radius: var(--rayon); border-bottom: 3px solid var(--rouge);
+  }
   .infos { display: flex; flex-direction: column; gap: 2px; }
   .nom { font-weight: 700; font-size: 16.5px; line-height: 1.2; }
   .role { font-size: 13.5px; color: var(--sourdine); }
+  .bio { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--encre-2); }
   .note { margin-top: 18px; font-size: 14px; color: var(--sourdine); }
   @media (max-width: 1000px) { .liste { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .liste { grid-template-columns: 1fr; } }

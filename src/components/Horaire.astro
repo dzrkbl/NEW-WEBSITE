@@ -4,7 +4,7 @@ import club from '../data/club.json';
 
 type Cle = keyof typeof horaires.disciplines;
 const disciplines = horaires.disciplines as Record<Cle, { label: string; couleur: string }>;
-const legende = (['judo', 'karate', 'ninjas', 'kickboxing'] as Cle[]).map((k) => ({ cle: k, ...disciplines[k] }));
+const legende = (['judo', 'karate', 'ninjas', 'bjj', 'kickboxing'] as Cle[]).map((k) => ({ cle: k, ...disciplines[k] }));
 ---
 
 <section id="horaire" aria-labelledby="horaire-titre">
@@ -61,6 +61,7 @@ const legende = (['judo', 'karate', 'ninjas', 'kickboxing'] as Cle[]).map((k) =>
   .pastille.bleu { background: var(--ceinture-bleue); }
   .pastille.rouge { background: var(--rouge); }
   .pastille.jaune { background: var(--ceinture-jaune); }
+  .pastille.vert { background: var(--ceinture-verte); }
   .pastille.encre { background: var(--encre-2); }
 
   .grille-horaire {
@@ -85,6 +86,7 @@ const legende = (['judo', 'karate', 'ninjas', 'kickboxing'] as Cle[]).map((k) =>
   .cours.bleu { border-left-color: var(--ceinture-bleue); }
   .cours.rouge { border-left-color: var(--rouge); }
   .cours.jaune { border-left-color: var(--ceinture-jaune); }
+  .cours.vert { border-left-color: var(--ceinture-verte); }
   .heure { font-size: 13px; font-weight: 700; color: var(--sourdine); }
   .quoi { display: flex; flex-direction: column; }
   .disc { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
